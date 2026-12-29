@@ -1,0 +1,126 @@
+2026-12-28　《记忆只有 4KB》1.1.1 · 本地验收输出摘录
+全部为测试档案。省略临时目录、设备路径和编译器输出。
+
+── 正式包签名与文件摘要 ──
+Verifies
+Verified using v3 scheme (APK Signature Scheme v3): true
+Number of signers: 1
+Signer #1 certificate SHA-256 digest: fb26e0b2268fc49dbe5ed6e3aa1d18c296d7fa4f5bf0134b2c2c0521fd5c5073
+Hash      : 56AB9AAF14C8212C8E7D15B29DC2C83B1BA452D6EDAAFEFD065B0B5DA79C7DDB
+
+── Android 真实模型和记忆验收 ──
+PASS 1 initial budget
+PASS 2 official GGUF imported
+PASS 3 Chinese / emoji / newline at 4096
+PASS 4 4097 refused atomically
+PASS 5 16KB clone isolated
+PASS 6 parent unchanged
+PASS 7 replay starts empty
+PASS 8 decay saved
+PASS 9 AndroidKeyStore masked credentials
+PASS 10 destination guard and no plain HTTP
+PASS 11 archive re-open
+PASS 12 portable import
+PASS 13 literal special tokens, exact bytes and LAN source
+PASS 14 third-party recall 我记得小满喜欢茉莉花茶。
+PASS 15 real memory 我记得我叫弦，对方叫小满，对方最喜欢茉莉花茶。
+PASS 16 after re-open and unchanged 我记得你叫小满，最喜欢茉莉花茶。
+PASS 17 capacity 4058 -> 93 重构
+PASS 18 four probes read only
+PASSED 18
+
+── 调整小屏布局后的 APK ──
+PASS 1 initial budget
+PASS 2 official GGUF imported
+PASS 3 Chinese / emoji / newline at 4096
+PASS 4 4097 refused atomically
+PASS 5 16KB clone isolated
+PASS 6 parent unchanged
+PASS 7 replay starts empty
+PASS 8 decay saved
+PASS 9 AndroidKeyStore masked credentials
+PASS 10 destination guard and no plain HTTP
+PASS 11 archive re-open
+PASS 12 portable import
+PASS 13 literal special tokens, exact bytes and LAN source
+PASSED 13
+
+── 冷启动与横屏 ──
+PASS archive and local model after update and cold start
+PASS landscape toolbar, navigation and transfer entry
+PASS Android history, probe controls and bundled licenses
+
+── Android 模拟 HTTPS 服务 ──
+PASS synthetic HTTPS adapters, key reload, ping, dry-run, isolation and redirects
+synthetic responder counts {'openai': 6, 'gemini': 6} redirects 2 errors []
+
+── Android 应用内回答核验 ──
+What tea do I like
+我记得小满喜欢茉莉花茶。
+71 B -> 71 B
+
+── 浏览器与手机交互 · 模型传输 ──
+PASS phone cancellation is reversible and keeps existing model
+PASS Android UI: received and installed the entire model, verified on phone
+
+── 安装包下载、安装、双向传档 ──
+PASS browser: portable file preview, whitelist, independent branch
+PASS browser: same-LAN APK digest and name
+PASS Android: installed actual downloaded APK
+PASS Android UI: real desktop QR image, file picker, preview, memory import
+PASS both UIs: Android to desktop, original archive retained
+PASS explicit cancellation
+
+── 桌面服务端回归 ──
+test_bare_recall_cannot_create_an_unverified_relationship (test_lab.Tests.test_bare_recall_cannot_create_an_unverified_relationship) ... ok
+test_branches (test_lab.Tests.test_branches) ... ok
+test_bytes_sql_and_manual (test_lab.Tests.test_bytes_sql_and_manual) ... ok
+test_compact_retry_no_extra_context (test_lab.Tests.test_compact_retry_no_extra_context) ... ok
+test_conflict_after_inference (test_lab.Tests.test_conflict_after_inference) ... ok
+test_corrections_are_not_read_only (test_lab.Tests.test_corrections_are_not_read_only) ... ok
+test_decay_and_manual_freeze (test_lab.Tests.test_decay_and_manual_freeze) ... ok
+test_invalid_output_is_atomic (test_lab.Tests.test_invalid_output_is_atomic) ... ok
+test_local_boundary (test_lab.Tests.test_local_boundary) ... ok
+test_manual_review_and_stale (test_lab.Tests.test_manual_review_and_stale) ... ok
+test_overflow_and_rewrite (test_lab.Tests.test_overflow_and_rewrite) ... ok
+test_probe_is_read_only_and_failure_atomic (test_lab.Tests.test_probe_is_read_only_and_failure_atomic) ... ok
+test_pronoun_source (test_lab.Tests.test_pronoun_source) ... ok
+test_restart_wire_isolation_both_adapters (test_lab.Tests.test_restart_wire_isolation_both_adapters) ... ok
+test_retry_and_no_redirect (test_lab.Tests.test_retry_and_no_redirect) ... ok
+test_validation (test_lab.Tests.test_validation) ... ok
+test_expiry_and_close (test_lan.LocalLinkTests.test_expiry_and_close) ... ok
+test_import_explicit_only (test_lan.LocalLinkTests.test_import_explicit_only) ... ok
+test_installer_is_separate_and_static (test_lan.LocalLinkTests.test_installer_is_separate_and_static) ... ok
+test_invalid_payload (test_lan.LocalLinkTests.test_invalid_payload) ... ok
+test_no_api_and_wrong_token (test_lan.LocalLinkTests.test_no_api_and_wrong_token) ... ok
+test_one_use_during_simultaneous_confirmation (test_lan.LocalLinkTests.test_one_use_during_simultaneous_confirmation) ... ok
+test_unexpected_upload_does_not_reach_archive (test_lan.LocalLinkTests.test_unexpected_upload_does_not_reach_archive) ... ok
+test_chat_never_reads_history (test_revision.Revision.test_chat_never_reads_history) ... ok
+test_pair_concurrent (test_revision.Revision.test_pair_concurrent) ... ok
+test_pair_failure (test_revision.Revision.test_pair_failure) ... ok
+test_paired_isolation (test_revision.Revision.test_paired_isolation) ... ok
+test_quote_sources (test_revision.Revision.test_quote_sources) ... ok
+test_replay (test_revision.Revision.test_replay) ... ok
+test_review (test_revision.Revision.test_review) ... ok
+test_stale_base_after_restore (test_revision.Revision.test_stale_base_after_restore) ... ok
+test_populated_v1 (test_upgrade.Upgrade.test_populated_v1) ... ok
+----------------------------------------------------------------------
+Ran 32 tests in 5.976s
+OK
+
+── 桌面真实模型容量、探针 ──
+ping 3.5 s {'result': 'OK', 'ms': 3515} used 0
+dry 4.2 s {'result': '嗯，观星是个很美的事，我记下了。 · 新增 · 33 B · 记录用户明确表达的兴趣偏好', 'ms': 4172} used 0
+chat 5.1 s {'branch': 1} used 69
+你好，小满！茉莉花茶听起来真清新，我记住了～ 新增 记录新认识的用户及其明确偏好 我记得我叫弦，对方叫小满，对方最喜欢茉莉花茶。
+chat 7.9 s {'branch': 1} used 69
+我记得你叫小满，最喜欢茉莉花茶。 放弃写入 确认对方名字和喜好与记忆一致 我记得我叫弦，对方叫小满，对方最喜欢茉莉花茶。
+mode 0.0 s {'branch': 1} used 69
+edit 0.0 s {'branch': 1} used 4085
+mode 0.0 s {'branch': 1} used 4085
+chat 17.1 s {'branch': 1} used 87
+哦～原来如此，那从现在起我叫你阿岚，红茶也挺特别的，下次散步我可得试试看。 重构 更新了称呼和饮品偏好，符合新事实。 我记得对方叫阿岚，昵称是小满，现在只喝红茶，我叫对方阿岚。
+probe 10.8 s {'shot': 1, 'shots': [1]} used 87
+probe 10.7 s {'shot': 2, 'shots': [2]} used 87
+Identical probe answers: True
+PASS

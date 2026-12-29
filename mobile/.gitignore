@@ -1,0 +1,13 @@
+tools/
+private/
+out/
+build/
+assets/
+*.log
+*.png
+*.apk
+*.idsig
+*.jks
+*.p12
+*.zip
+__pycache__/

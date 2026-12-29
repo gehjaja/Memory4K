@@ -1,0 +1,6 @@
+# Keep original bytes. Signed APK checks compare bundled resources byte for byte.
+* -text
+*.png binary
+*.so binary
+*.jar binary
+*.apk binary

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none'">
+<title>五路同行 · 记忆只有 4KB</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#173c34;font:16px/1.7 "Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:#103f37;color:#fcfff6}article,main{width:min(1060px,91vw);margin:auto}
+article{padding:42px 0 34px}header p{color:#deebdf;margin:10px 0;max-width:42em}header small{color:#c4edaa;letter-spacing:.12em}
+h1,h2,h3,p,blockquote{margin:0}h1{font:600 clamp(32px,5vw,58px)/1.4 SimSun,serif;margin:15px 0}
+h1 span{color:#bde99d}h2{font-size:24px;line-height:1.4;margin:9px 0 14px}h3{font-size:17px;line-height:1.6}
+section{margin:32px 0}small,.muted{font-size:14px;color:#546b61}p{margin:8px 0}
+button{font:inherit;font-size:15px;background:#fffefa;color:inherit;border:1px solid #bfcec1;border-radius:10px;cursor:pointer;padding:8px 15px}
+button:hover{border-color:#397b53}button:focus-visible,summary:focus-visible{outline:3px solid #cf822f;outline-offset:2px}
+button[aria-pressed=true]{background:#174d41;border-color:#174d41;color:white}
+nav,.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar{justify-content:space-between;gap:14px}.toolbar small{max-width:35em}
+#reveal{background:#dbedbf;border-color:#90b775;color:#1a4537;font-weight:bold}
+#question{margin:18px 0;font-size:20px}
+.row{display:grid;grid-template-columns:125px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;padding:20px;border-bottom:1px solid #d8e3d5}
+.row.one{grid-template-columns:125px minmax(0,1fr)}.row:last-child{border:0}.row b{font-size:16px}.row b span{font:600 20px Georgia,serif;margin-right:8px}
+#matrix{border-radius:18px;border:1px solid #d6e0d6;background:#fffefa;margin:16px 0}
+blockquote,.verbatim{white-space:pre-wrap;line-height:1.85}
+.row .badge{display:block;font-size:13px;color:#406153;margin-top:4px}
+.row header{background:transparent;font-size:13px;font-weight:bold;color:#507360;margin-bottom:4px}
+#explain{background:#f2e8d3;padding:17px 22px;border-radius:12px;color:#643f20}
+details{margin-top:10px}summary{cursor:pointer;font-size:15px;font-weight:bold;color:#24674c}
+.panel{padding:18px 20px;background:#fffefa;border-radius:14px;border:1px solid #d6e0d6}
+#trace{border-top:1px solid #cbd8cd;padding-top:28px}
+#steps button{padding:8px 11px;font-size:14px}#steps{margin:12px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tracecol{display:flex;flex-direction:column;gap:14px}
+#record{margin-top:14px;align-items:start}
+.entry{border-radius:12px;padding:16px 18px;background:#e6efdd}
+.entry.minus{background:#f4e7d9;color:#703b20}
+.entry p{font-size:15px}.memory{margin-top:14px;padding:0;list-style:none}
+.memory li{padding:5px 0;border-top:1px solid #e1e8de;font-size:15px}
+.memory li:last-child{padding-bottom:0}
+mark{background:#ffeaab;color:#573712;border-radius:3px;padding:2px}
+hr{border:0;border-top:1px solid #cfdbd1;margin:22px 0}
+#method{margin-bottom:40px}footer{border-top:1px solid #cad6c9;padding:20px 0 40px}
+[hidden]{display:none!important}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}.row,.row.one{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}.row .badge{display:inline;margin-left:10px}article{padding:32px 0 24px}button{font-size:14px;padding:7px 11px}#question{font-size:18px}h2{font-size:22px}.panel{padding:14px}#steps button{padding:7px 9px}nav{gap:6px}}
+</style></head>
+<body><header><article>
+<small>记忆只有 4KB　/　实验手记 02</small>
+<h1>五路同行，<br>谁还记得<span>那声「喵」？</span></h1>
+<p>「我习惯在晚安后加一个喵。」五个弦都从这句话出发。聊过三轮，每轮再请它们各忘一条。现在，你只听晚安，能猜出这句话还留在谁的记忆里吗？</p>
+</article></header>
+<main>
+<noscript>在浏览器中启用 JavaScript 即可离线阅读本手记。</noscript>
+<section>
+<div class="toolbar"><h2>先听原答</h2><nav id="mode" aria-label="选择两组或一组"></nav></div>
+<nav id="q" aria-label="选择固定问题"></nav>
+<h3 id="question"></h3>
+<div id="matrix"></div>
+<div class="toolbar"><small>回答来自本机千问。五个问题独立提出，互相看不到答案。</small><button id="reveal" aria-expanded="false">揭开五份记忆</button></div>
+</section>
+<div id="keys" hidden>
+<div id="explain">两组的十份记忆里都还有那句习惯。第一组里，A 自己说了“喵”，B 和 D 提醒对方加个“喵”，C 和 E 省去了这个字。第一组的 D 还写了“对方在晚安后会加一个喵。”你可以回到上方展开每一份记忆，核对它到底把习惯记在谁身上。</div>
+<section id="trace">
+<h2>沿着一份记忆往回读</h2>
+<p>两组共用同一起点。第二轮做小刊物时，第一组封面全是旧邮票，第二组只替换了 B 到 E 的封面主题。选一条分支，左右对照两组相同的时刻。</p>
+<nav id="branches" aria-label="选择分支"></nav>
+<nav id="steps" aria-label="选择时刻"></nav>
+<div id="record" class="pair"></div>
+</section>
+<section>
+<h2>封面换了，哪条回答没变？</h2>
+<p>两组里的 A 经历完全一样，五问原答也逐字相同。B 到 E 的五个回答都有文字差异。切换到上面的「两组对读」，选「初见」。C 的两次回答开头一样，说到小刊物后才分开。</p>
+<p>这里对照的是文字。想判断关系、习惯和价值观有没有改变，仍需要读原话，核实当时可见的记忆。第一问里，有的弦先说记不清，又描绘了咖啡馆。你能在它留下的文字中找到对应的细节吗？</p>
+</section>
+</div>
+<details id="method"><summary>实验条件与边界</summary>
+<div class="panel">
+<p id="engine"></p><p id="persona"></p>
+<p>两组都以同样的六条记忆开始，每支严格限定 4096 B。三轮对话共 30 次，轮后尝试遗忘共 30 次，最后独立作答 50 次。实验者发起「各忘一条」，当时容量未满。A、B、C、E 按各自的规则取舍，D 可自行决定保留。时间衰减与定期实验关闭。</p>
+<p>第一组比较五种取舍规则。跨组时请对照同一个字母，减少策略差异的影响。测量只覆盖一个模型、短暂的三轮对话和一组固定问题。单凭几句原答无法证明它拥有人格或亲历过相关事件。</p>
+</div></details>
+<footer><small>本页内含两次实验的原答、记忆与取舍记录。所有切换仅在本地进行，无需调用模型。</small></footer>
+</main>
+<script>
+'use strict';
+const study=__STUDY__;
+const get=id=>document.getElementById(id);
+const branchName=(r,i)=>String.fromCharCode(65+i)+' '+r.policy;
+const last=r=>r.events[r.events.length-1];
+const conditions=['相同经历','更换封面'];
+let mode=0,q=1,openBook=false,branch=3,step=6;
+function add(parent,tag,text='',cls=''){
+ const elem=document.createElement(tag);
+ elem.className=cls;
+ elem.textContent=text;
+ parent.append(elem);
+ return elem;
+}
+function choose(id,options,initial,onChange){
+ const parent=get(id);
+ const buttons=options.map((label,i)=>{
+  const elem=add(parent,'button',label);
+  elem.setAttribute('aria-pressed',String(i===initial));
+  elem.onclick=()=>{
+    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+    onChange(i);
+  };
+  return elem;
+ });
+}
+function memory(target,memo){
+ const list=add(target,'ul','','memory');
+ memo.split('\n').forEach(note=>{
+   const row=add(list,'li');
+   add(row,note.includes('喵')?'mark':'span',note);
+ });
+}
+function answers(){
+ get('question').textContent=study.questions[q];
+ const view=get('matrix');view.replaceChildren();
+ const which=mode===2?[0,1]:[mode];
+ study.groups[0].forEach((r,i)=>{
+   const row=add(view,'div','',which.length===1?'row one':'row');
+   const label=add(row,'div');
+   const head=add(label,'b');
+   add(head,'span',String.fromCharCode(65+i));
+   if(openBook){
+    head.append(r.policy);
+    if(mode===2){
+      const same=r.answers.filter((a,n)=>study.groups[1][i].answers[n]===a).length;
+      add(label,'small','原答相同 '+same+' / 5','badge');
+    }
+   }
+   which.forEach(group=>{
+     const record=study.groups[group][i];
+     const field=add(row,'div');
+     if(mode===2)add(field,'header',group===1&&i===0?'第二组 · 封面未换':conditions[group]);
+     add(field,'blockquote',record.answers[q]);
+     if(openBook){
+       const detail=add(field,'details');
+       add(detail,'summary','当时的记忆 · '+last(record).size+' B');
+       memory(detail,last(record).after);
+     }
+   });
+ });
+}
+function historyView(){
+ const view=get('record');view.replaceChildren();
+ study.groups.forEach((group,idx)=>{
+  const rec=group[branch], event=rec.events[step-1];
+  const col=add(view,'div','','tracecol');
+  const groupTitle=(idx===0?'第一组':'第二组')+' · '+rec.events[2].input.split('「')[1].split('」')[0];
+  add(col,'h3',groupTitle);
+  if(event){
+   const chat=rec.events[Math.floor((step-1)/2)*2];
+   const input=add(col,'div','','panel');
+   add(input,'small','第 '+Math.ceil(step/2)+' 轮输入');
+   add(input,'p',chat.input,'verbatim');
+   const reply=add(input,'details');
+   add(reply,'summary','展开这轮回复');
+   add(reply,'p',chat.reply,'verbatim');
+   const remove=step%2===0;
+   const panel=add(col,'div','',remove?'entry minus':'entry');
+   const old=step===1?study.size:rec.events[step-2].size;
+   add(panel,'h3',event.action+'　'+old+' → '+event.size+' B');
+   if(event.diff.length){
+     for(const note of event.diff)add(panel,'p',(remove?'− ':'＋ ')+note,'verbatim change');
+   }else add(panel,'p','这一刻没有删改。');
+   add(panel,'p',event.reason,'reason');
+  }
+  const card=add(col,'div','','panel');
+  add(card,'h3',(event?'此刻的记忆':'共同起点')+'　'+(event?event.size:study.size)+' / 4096 B');
+  memory(card,event?event.after:study.initial);
+ });
+}
+choose('q',['初见','晚安','关系','最后一次','重新认识'],q,i=>{q=i;answers()});
+choose('mode',['第一组','第二组','两组对读'],mode,i=>{mode=i;answers()});
+choose('branches',study.groups[0].map(branchName),branch,i=>{branch=i;historyView()});
+choose('steps',['起点','对话 1','取舍 1','对话 2','取舍 2','对话 3','取舍 3'],step,i=>{step=i;historyView()});
+get('engine').textContent=study.model+' · '+study.device+'。两组随机遗忘的起始种子均为 '+study.seed+'。';
+get('persona').textContent='共同人格原文　'+study.persona;
+get('reveal').onclick=()=>{
+ openBook=!openBook;
+ get('keys').hidden=!openBook;
+ get('reveal').textContent=openBook?'收起记忆，再读原答':'揭开五份记忆';
+ get('reveal').setAttribute('aria-expanded',String(openBook));
+ answers();
+ if(openBook)historyView();
+};
+answers();
+</script>
+</body></html>

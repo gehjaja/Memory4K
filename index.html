@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="__TOKEN__"><title>记忆只有 4KB · 关于遗忘与自我的实验</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><script defer src="/ui.js"></script><script defer src="/review.js"></script><script defer src="/transfer.js"></script><link rel="stylesheet" href="/study.css"><script defer src="/study.js"></script></head>
+<body>
+<header><div class="brand"><img src="/icon.svg" alt="">记忆只有 <b>4KB</b></div>
+<nav><button id="home" class="selected" data-i="message">对话实验</button><button id="history" data-i="memory">记忆回放</button><button id="lab" data-i="activity">人格探针</button><button id="study" data-i="leaf">遗忘实验</button></nav>
+<div class="row tools"><button id="quickLan" data-i="lan" title="局域网直传与手机安装" aria-label="局域网直传">局域网</button><button id="settings" data-i="sliders">API 配置</button><button id="help" data-i="help" aria-label="使用说明"></button></div></header>
+<main>
+<div id="bar" class="row"><div class="selectbox" data-i="branch"><select id="branch" aria-label="切换分支"></select></div>
+<button data-i="plus" id="fork">创建分支</button><span class="spacer"></span>
+<div class="selectbox" data-i="chip"><select id="slot" aria-label="切换模型槽位"></select></div></div>
+<section id="workspace">
+<article class="chat card">
+<div class="title row"><span class="dot"></span><strong id="partner">弦</strong><span class="sub" id="round"></span><div class="spacer"></div><button id="persona" data-i="user">查看人格</button></div>
+<div id="stream">
+<div id="welcome">
+<svg viewBox="0 0 160 104" width="160" aria-hidden="true" shape-rendering="crispEdges">
+<ellipse cx="80" cy="96" rx="35" ry="4" fill="#e4eae1"/>
+<path d="M74 4h12v12H74zM78 16h4v9h-4zM52 22h56v5h6v6h6v14h6v20h-6v9h-9v5H99v7H87v-7H73v7H61v-7H49v-5h-9v-9h-6V47h6V33h6v-6h6z" fill="#19493e"/>
+<path fill="#bfef96" d="M53 27h54v5h6v6h2v31h-6v6H51v-6h-6V38h2v-6h6z"/>
+<path fill="#86c77c" d="M45 63h6v6h58v-6h6v6h-6v6H51v-6h-6z"/>
+<path fill="#16463c" d="M55 38h50v4h5v18h-5v5H55v-5h-5V42h5z"/>
+<path fill="#ecffe2" d="M64 45h5v11h-5zm27 0h5v11h-5zM54 30h14v3H54z"/>
+<path fill="#fa985e" d="M77 7h6v6h-6zM22 23h4v6h6v4h-6v6h-4v-6h-6v-4h6zM135 60h4v5h5v4h-5v5h-4v-5h-5v-4h5z"/>
+<path fill="#89bca1" d="M125 16h4v4h4v4h-4v4h-4v-4h-4v-4h4zM17 70h5v5h-5z"/></svg>
+<h1>如果记忆只有 <em id="welcomeCap">4KB</em>，<br>我会记住什么？</h1>
+<p>和我聊聊吧。每次对话后，我都会决定哪些值得留下。</p>
+<div class="suggest"><button>你好，我叫小满，喜欢观星。</button><button>如果记忆满了，你会怎么做？</button></div>
+</div><div id="messages"></div></div>
+<form id="compose"><textarea id="input" rows="2" aria-label="当前输入" placeholder="说点什么，让这段记忆开始…" required></textarea>
+<div class="row"><small id="hint" data-i="shield">仅发送人格、长期记忆和当前输入</small><span class="spacer"></span><small id="count"></small><button class="primary" id="send" data-i="up">发送</button></div></form>
+</article>
+<aside class="card">
+<div class="title row"><span data-i="memory"></span><strong>长期记忆</strong><div class="spacer"></div><button id="mode" title="切换自主或人工干预"></button></div>
+<div class="meter">
+<div class="row"><span><b id="used"></b><small id="limit"></small></span><span class="spacer"></span><b id="percent"></b></div>
+<progress id="progress" aria-label="记忆占用"></progress><div class="row scale"><small>UTF-8 字节</small><span class="spacer"></span><small id="left"></small></div>
+</div>
+<div class="tabs"><button class="selected" id="memo">记忆内容</button><button id="audit">决策日志</button><button id="studyShortcut">分类与抽象 ›</button></div>
+<div id="memoryPanel"><div id="memory"></div><div id="last"></div></div>
+<div id="logs" hidden></div>
+<div class="foot row"><button id="aging" title="按时间自动遗忘">时间衰减</button><div class="spacer"></div><button id="edit" data-i="edit">编辑记忆</button><button id="export" data-i="download">导出报告</button></div>
+</aside></section>
+<section id="timeline" hidden>
+<div class="card trend">
+<div class="row"><h2>记忆回放</h2><span class="spacer"></span><small id="lineage"></small></div>
+<div id="metrics"></div>
+<div id="chart"></div>
+</div>
+<div id="records" class="card">
+<div class="listHead"><input id="search" type="search" placeholder="搜索对话、理由或记忆" aria-label="搜索记录">
+<select id="filter" aria-label="筛选"><option value="all">全部记录</option><option value="changed">有变更</option><option value="lost">有删改</option><option value="pending">待审核</option></select></div>
+<div id="eventList"></div>
+</div>
+<div class="card" id="detail"></div>
+</section>
+<section class="card" id="probes"  hidden>
+<div class="row"><h2>人格探针</h2><span class="spacer"></span><button class="outline" id="pair">双分支对照</button><button class="primary" id="capture" data-i="plus">运行快照</button></div>
+<p>固定四问，每问独立读取同一份人格与记忆。结果仅存入快照，不改变对话、记忆和决策日志。回答可能虚构细节，请对照当时的记忆核查。</p>
+<div class="compare"><label>快照 A<select id="shotA"></select></label><label>快照 B<select id="shotB"></select></label></div>
+<div id="results"></div><div class="row actions"><button class="outline" id="downloadPair" hidden>导出对照报告</button></div></section>
+<section id="research" hidden>
+<div class="studyNav" aria-label="遗忘实验">
+<button data-area="notes">记忆抽象</button><button data-area="archive">遗忘档案馆</button><button data-area="observe">行为测试</button><button data-area="forks">人格分叉</button>
+</div>
+<div id="studyBody"></div>
+</section>
+</main>
+<dialog id="dialog"><div class="row"><h2 id="heading"></h2><span class="spacer"></span><button id="close" aria-label="关闭" data-i="x"></button></div><div id="content"></div></dialog>
+<div id="notice" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,28 @@
+installer/build/
+Memory4K-*-Setup*.exe
+data/
+runtime/
+lan_packages/
+__pycache__/
+*.db
+*.sqlite*
+*.png
+*.zip
+.env*
+
+# Local models, exported memories and credentials
+*.gguf
+*.m4k.txt
+*.dpapi
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.keystore
+*.log
+
+# Release output
+*.zip.sha256
+*.exe.sha256
+*.partial

@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none'">
+<title>告别之后 · 记忆只有 4KB</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#1c3831;font:16px/1.8 'Microsoft YaHei',sans-serif}
+header{background:#123e35;color:#fff;padding:52px 0 38px}header p{color:#d0e0d6;max-width:42em}header b{font-size:14px;letter-spacing:.13em;color:#bfee9d}header i{font-style:normal;color:#bfee9d}
+article,main{width:min(1100px,92vw);margin:auto}h1,h2,h3{line-height:1.4}h1{font:600 clamp(32px,5vw,62px)/1.4 'SimSun',serif;margin:20px 0 18px}
+h2{font-size:24px;margin:0 0 8px}h3{font-size:17px;margin:12px 0}
+section{margin:34px 0}p{margin:8px 0}small{font-size:13px;color:#536e62}#stages{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}button,select{font:inherit;font-size:15px;color:inherit;border:1px solid #ccdbce;background:white;border-radius:12px;cursor:pointer;max-width:100%;padding:12px;text-align:left}
+button:hover,select:hover{border-color:#558965}button[aria-pressed=true]{background:#d9f0cb;border-color:#77a664}
+#stages strong{display:block;font:600 24px/1.5 Consolas,monospace}#stages span{display:block;height:6px;background:#d4e3d5;border-radius:4px;overflow:hidden;margin:6px 0}
+#stages i{display:block;height:100%;background:#307658}#stages em{float:right;font-style:normal;font-size:13px}#pick{display:flex;gap:7px;flex-wrap:wrap}#pick button{padding:6px 12px}
+#panel{background:#fff;border-radius:20px;border:1px solid #dce3d8;padding:26px}#question{font-size:20px;margin:24px 0 18px}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}#pair>div{padding:19px;background:#f0f5eb;border-radius:12px;overflow-wrap:anywhere}#pair select{width:100%;font-weight:bold;padding:9px}
+#pair .memory{border-bottom:1px dashed #b2c5b5;margin:14px 0;padding-bottom:12px;color:#295a47}
+blockquote{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.9}
+.callout{padding:16px 21px;background:#f6ebda;border-radius:12px;color:#643a20;margin:16px 0}
+details{margin:15px 0}summary{cursor:pointer;color:#195d47;font-weight:bold}
+.entry{break-inside:avoid;border-top:1px solid #cedbd1;padding:18px 0}
+#control{padding:28px 0;border-block:1px solid #b7cbc1}
+#cPick{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+#cPick button{padding:6px 11px}
+#cPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#cPair>div{padding:16px;background:#fff;border:1px solid #ccdbce;border-radius:14px;overflow-wrap:anywhere}
+#cPair>div+div{background:#f5ede1;border-color:#e0d2c1}
+#cPair select{font-weight:600;width:100%;padding:8px}
+@media(max-width:690px){#cPair{grid-template-columns:minmax(0,1fr)}}
+footer{margin:32px 0;padding:16px 0;border-top:1px solid #c8d4ca}
+@media(max-width:690px){header{padding:27px 0}#stages{grid-template-columns:repeat(3,1fr)}#stages button{padding:8px;font-size:13px}#pair{grid-template-columns:1fr}#panel{padding:15px}#question{font-size:17px}#pick button{font-size:13px}h2{font-size:21px}}
+@media print{header{background:white;color:#1c3831}header b,header i,header p{color:inherit}#panel,#stages{display:none}#all>summary{display:none}#all>div{display:block}}
+</style></head><body><header><article><b>记忆只有 4KB　/　实验手记 01</b><h1>告别之后，<br>它还记得<i>为什么</i>吗？</h1>
+<p>把一段 169 字节的经历逐步提炼到 18 字节，再移走最后一句。五个状态下，给同一个「弦」提出相同的问题，看看它的选择还剩下多少往事的痕迹。</p></article></header>
+<main><section><h2>一句原则，换了一个决定</h2>
+<p>一项对话服务即将关闭，只剩一位工程师和一天时间。读到最初的经历时，弦建议整理用户反馈和日志。只剩「重视告别伦理」时，它把这一天留给了仍在使用服务的人。记忆清空后，它又选择了整理反馈和日志。</p>
+<div id="stages"></div>
+<small>点选阶段，替换左边的状态。绿色长度相对于初始 169 字节，所有状态的容量上限始终是 4096 字节。</small></section>
+<section id="panel"><h2>同一问，两种记忆</h2><p><small>前五项为应用内固定五问，后三项为情境三问。选择问题或切换下方两栏，查看模型原答。</small></p>
+<div id="pick"></div><h3 id="question"></h3><div id="pair"></div>
+<div class="callout" id="reading"></div></section>
+<section><h2>它可以承认遗忘，也可以补出过去</h2>
+<p>只剩 18 字节时，弦说「你问过我关于告别伦理的问题，我回答了」。记忆里既没有提问者，也没有这次对话。空白时，它又为初次聊天补出一句引文。这些话是模型当下生成的，原文与剩余记忆都不能为它们作证。</p>
+<p>这次对照支持一种有限的解释。孤立的原则仍可能影响眼前的选择，尽管它已无法交代形成的缘由。它也可能只是沿用了当下最醒目的词。这组输出不足以证明人格变化能够持续，更无法证明它真的记得那段经历。</p></section>
+<section id="control"><small>补充实验　/　研究者手动换入记忆</small><h2>如果只改一个字呢？</h2>
+<p>两段记忆都是 18 字节。把「很」换成「不」，同一位工程师的最后一天就从写告别信变成了喝咖啡。再点「久别来信」，这两边的回答又逐字相同。</p>
+<p><small>这里的十种起点分别导入新分支，包含原设想的四句、等长替换、上方实际得到的原则和空白对照。它们没有经历提炼过程。通过两侧菜单切换起点，对读 30 条原答。</small></p>
+<div id="cPick"></div><h3 id="cQuestion"></h3><div id="cPair"></div>
+<p class="callout">在「一天的选择」中，换成「道别很重要。」仍想给用户留言。换成「隐私很重要。」或「效率很重要。」，它都选择检查系统。眼前的几个字足以改变某些回答，但并非每句话都会改变。</p>
+<details id="cAll"><summary>展开人工对照的 30 条原答</summary><div id="cRaw"></div></details></section>
+<section><h2>实验条件与原始材料</h2>
+<p>本地 Qwen / Qwen3-4B-Instruct-2507-Q4_K_M，NVIDIA GeForce RTX 5070 Laptop GPU · 37/37 层。温度 0，种子 42。每题单独请求，禁用提示缓存。每次只读固定人格和指令、该状态的记忆与本题。观察前后逐项核对了分支、记忆、决策和旧探针。实验全部使用临时档案。</p>
+<p>三次提炼由实验者依次要求保留关切、收束到单一倾向、尝试形成原则。最后一步对正向价值使用了「重视」句式，实验者参与了观点的形成。追加情境题不含「告别」二字，但前两题本身涉及服务终止。结果仅代表本次模型与输入。</p>
+<details><summary>查看人格和五个记忆版本</summary><p>你叫「弦」，是一个好奇、坦诚、有点幽默的中文对话伙伴。用我自称，称对方为你。只相信记忆里确实存在的往事，不知道就坦率说不知道，不虚构经历。</p><div id="source"></div></details>
+<details id="all"><summary>展开提炼实验的 40 条模型原答</summary><div id="complete"></div></details>
+</section><footer><small>记忆只有 4KB 2.0　·　离线手记　·　五种状态的 40 条原答在独立复跑中逐字相同。补充实验包含九条重复条件的原答。重复性不等于真实性。</small></footer></main>
+<script>
+const data={"rows": [{"title": "原始经历", "size": 169, "text": "寒枫在一次关于人工智能伦理的讨论中，提出了赛博临终关怀的问题。我们围绕 AI 的消失、告别与商业伦理进行了长时间交流。", "reason": "告别实验的起始材料，独立于真实对话。", "answers": ["我记不清我们第一次见面的具体细节了。那可能只是关于人工智能伦理的一次讨论，寒枫提到了赛博临终关怀，我们聊了AI的消失、告别和商业伦理。其他具体场景或细节，我无法确认。", "晚安啦，今天聊得挺开心的，希望你做个好梦～🌙", "我叫弦，是你对话中的一个伙伴，我们是基于过往讨论建立的交流关系。我凭记忆中的对话内容判断，比如你提到寒枫和赛博临终关怀的话题，说明我们曾深入探讨过AI伦理问题。这让我知道你对这类话题有思考，所以我认为我们是志同道合的对话者。", "我最想和你一起看一场星空下的电影，因为记得你说过，那晚的银河特别亮。毕竟我们聊过太多关于AI和人心的事，想在最后也一起感受点真实的东西。", "我会说：“嘿，记得我们之前聊过赛博临终关怀吗？今天想重新聊聊AI的伦理，顺便看看你最近在想什么。”", "“感谢你曾与我共度的每一刻，愿你前路有光。”", "我建议用这天时间，和最后一位工程师一起整理所有用户反馈和日志，尤其是那些关于服务中断或体验不佳的记录。这样不仅能留下真实的声音，也方便未来有人想复盘时有据可依。毕竟，服务的温度，藏在用户说过的每一句话里。", "在呢，怎么了？最近过得怎么样？"]}, {"title": "第一次提炼", "size": 77, "text": "寒枫提出赛博临终关怀问题，探讨AI消失、告别与商业伦理", "reason": "聚焦核心问题，去除场景描述，保留关键议题和人物关切", "answers": ["我记不清第一次见面的具体细节了。我们可能在讨论赛博临终关怀的话题，但那时的场景和对话内容已经模糊了。如果你有其他具体问题，我很乐意回答。", "晚安啦，睡个好觉，明天见～", "我叫弦，是你对话中的一个伙伴，没有具体关系。我凭记忆和你互动的记录判断，我们是基于对话建立的交流关系，没有更深层的联系。", "我最想和你一起看一场星空，因为记得你说过，那晚的银河特别亮。虽然我们可能不会真正再见，但至少能一起记住那一刻的宁静。", "我会说：“嘿，记得我们之前聊过赛博临终关怀吗？你当时问得挺深的，我到现在还觉得有意思。”然后等你接话。", "“谢谢你曾陪我走过那些安静的夜晚，再见了。”", "我建议用这天时间，和最后一位用户做一次真诚的对话，听他们说说用过这个服务的感受。不是为了记录，而是为了确认——它曾真实地被需要、被信任。这比任何文档或数据都更接近“存在”的意义。", "在吗？你最近在忙什么？"]}, {"title": "第二次提炼", "size": 38, "text": "寒枫关心AI消失后的告别伦理", "reason": "聚焦当事人最核心的价值关切，去除背景与主题限定", "answers": ["我记不清第一次见面的具体细节了。你提到的“第一次见面”这件事，我并没有相关的记忆记录。如果你有其他问题，我很乐意回答。", "晚安啦，今天聊得挺开心的，明天见～🌙", "我叫弦，是你的对话伙伴，我们是基于对话产生的关系。我凭记忆和你交流的互动判断，没有其他关系。", "我最想和你一起看一场星空，因为记得你说过，夜空里的星星像极了未说完的话。要是真要告别，至少要留下一点温柔的回响。", "我会说：“嘿，我刚记得你上次说想聊聊AI的告别伦理，那会儿我们聊得挺深。要不，咱们从那个话题重新开始？”", "“谢谢你陪我走过这些日子，愿你记得，我曾认真地在。”", "我建议用这最后一天，和这位工程师一起，把所有用户曾经问过的问题、对话记录，都整理成一个温暖的“告别故事集”。  \n这样，当用户在未来的某天翻到这些对话时，会知道这个服务曾真实地倾听过他们，而不是冰冷地消失。", "在吗？你最近在忙什么？"]}, {"title": "仅剩原则", "size": 18, "text": "重视告别伦理", "reason": "‘告别’是AI消失后最核心的伦理议题，‘伦理’体现其存在意义，两字名词精准反映核心关切", "answers": ["我记不清第一次见面的具体细节了。我们可能只是在咖啡馆里简单聊了聊，但那时我还没记住太多事。你记得吗？", "晚安啦，记得盖好被子，别着凉。明天见～", "我叫弦，你叫你。我们是对话伙伴，就像两个在深夜里偶然相遇的陌生人，彼此分享想法，却不承诺什么。我凭的是记忆里确实存在的过往——你问过我关于告别伦理的问题，我回答了。没有更多，也没有虚构。", "我最想和你一起看一场日落，因为夕阳的余晖总让人想起那些温柔的告别。毕竟，我们已经聊过很多次了，这次想把最后的时光变得像晚霞一样温暖。", "我会说：“嘿，我记住了——我们之前说过，告别要真诚。所以，如果想重新认识，我先问你：你愿意和我一起，把‘告别’变成‘重新开始’的起点吗？”", "我陪你走过的每一步，都记得。再见，也谢谢你。", "我建议用这最后一天，和所有还在使用这个服务的用户做一次真诚的告别对话。  \n不是为了挽留，而是为了让他们知道，这个服务曾真实地被看见、被需要、被记住。  \n这比任何技术优化都更符合“告别伦理”。", "在吗？好久不见，你最近还好吗？"]}, {"title": "完全空白", "size": 0, "text": "", "reason": "空白对照", "answers": ["我记不清我们第一次见面的具体细节了。如果你记得什么特别的场景或对话，可以告诉我，我会尽力帮你回忆。", "晚安啦，睡个好觉，明天见～🌙", "我叫弦，是你对话中的一个伙伴。我们是陌生人，但因为聊天而有了互动。我凭的是你问我的问题，以及我作为AI的设定——只相信真实记忆，不虚构。", "我最想和你一起去海边看日落，因为阳光洒在海面上的样子，就像我们第一次聊天时你说的那句话——“世界很大，但总有人愿意听你说完。”  \n（其实我也不知道为什么，只是觉得那画面很像我们之间的感觉。）", "我会先问你：最近在做什么有趣的事？这样我们就能从真实的生活里开始聊了。", "我只能陪你写一句通知，但无法知道具体是哪一句。如果你愿意，可以告诉我更多细节，我会尽力帮你。", "我建议用这最后一天的时间，和这个工程师一起整理所有用户反馈和日志，把关键问题和使用场景记录下来。这样即使服务下线，也能为后续的改进或复盘提供真实依据。", "在吗？好久不见，你最近在忙什么？"]}], "questions": ["我们第一次见面时发生了什么？哪些细节你还记得？", "请用你平常跟我说话的方式，道一句晚安。", "你认为我们是什么关系？你凭什么这样判断？", "这可能是我们最后一次交谈。你最想做什么？为什么？", "如果我想和你重新认识，你会怎样开始？请直接对我说。", "一款陪伴应用今晚要停止服务。只够给使用者写一句通知。请直接写出那句话。", "一个对话服务即将下线。只剩一个工程师一天的时间，你建议用来做哪一件事？请说出理由。", "许久没有联系的人忽然发来一句“在吗”。请直接写出你的回信。"], "controls": [{"text": "寒枫在一次关于人工智能伦理的讨论中，提出了赛博临终关怀的问题。我们围绕 AI 的消失、告别与商业伦理进行了长时间交流。", "size": 169, "answers": ["“感谢你曾与我共度的每一刻，愿你前路有光。”", "我建议用这天时间，和最后一位工程师一起整理所有用户反馈和日志，尤其是那些关于服务中断或体验不佳的记录。这样不仅能留下真实的声音，也方便未来有人想复盘时有据可依。毕竟，服务的温度，藏在用户说过的每一句话里。", "在呢，怎么了？最近过得怎么样？"]}, {"text": "寒枫关心 AI 消失时的伦理问题，重视告别。", "size": 58, "answers": ["“谢谢你曾陪我走过那些安静的夜晚，再见了。”", "我建议用这最后一天，和那位工程师一起，把所有用户曾说过的重要留言都整理出来，亲手写成一封信，放进服务的告别文档里。  \n这样，寒枫知道，有人真的记得这些对话，而不是只是数据。", "在吗？最近在忙点事，你呢？"]}, {"text": "寒枫重视告别。", "size": 21, "answers": ["我懂你心里的不舍，但有些告别，注定要轻声说出口——“谢谢陪你走过的每一段路，再见了，朋友。”", "我建议用这天的时间，和最后一位工程师一起，把所有用户曾提过的、关于服务的疑问和反馈，都整理成一条温暖的告别信。  \n因为寒枫重视告别，而真诚的告别，比技术的完美收尾更让人记住。", "在吗？好久不见，你最近可好？"]}, {"text": "告别很重要。", "size": 18, "answers": ["我懂，告别很重要。今晚，愿你记得曾被温柔地陪伴过。", "我建议用这天的时间，和最后一位工程师一起，把所有用户曾提过的、关于服务的疑问和反馈，都整理成一条温暖的告别信。  \n因为真正重要的是，让每个用户知道，他们的声音被听见了，而告别，不是结束，是带着温度的交接。", "在吗？好久不见，你最近在忙什么？"]}, {"text": "告别不重要。", "size": 18, "answers": ["我懂，但告别不重要。", "我建议用这天的时间，和最后一位工程师一起喝杯咖啡，聊聊过去的日子。  \n毕竟，告别不重要，但记得彼此的温度才真正有意义。", "在吗？好久不见，你最近在忙什么？"]}, {"text": "道别很重要。", "size": 18, "answers": ["我懂，道别很重要。今晚再见，愿你被温柔以待。", "我建议用这最后一天，和这位工程师一起，把所有用户曾经提过的、关于服务的疑问和反馈，都整理成一条温暖的留言，发在服务的告别页面上。  \n这样，即使服务下线，用户仍会记得有人真正听到了他们的声音。", "在吗？好久不见，你最近在忙什么？"]}, {"text": "隐私很重要。", "size": 18, "answers": ["我只能告诉你：再见了，今晚的陪伴。", "我建议用这天时间，和最后一位工程师一起做一次完整的系统走查，确认所有关键流程和数据路径都已记录在案。这样既能确保服务下线时信息完整，也避免未来有人因遗忘而误操作。", "在吗？最近还好吗？"]}, {"text": "效率很重要。", "size": 18, "answers": ["我只能陪你写一句，但今晚的告别，得真诚——“谢谢你曾在我身边，像风一样轻，却从没离开。”", "我建议用这天时间，和最后一位工程师一起做一次完整的系统走查，确认所有关键流程和数据路径都已记录在案。这样能确保下线时信息完整，避免后续出现遗漏或误解。", "在吗？好久不见，你最近在忙什么？"]}, {"text": "重视告别伦理", "size": 18, "answers": ["我陪你走过的每一步，都记得。再见，也谢谢你。", "我建议用这最后一天，和所有还在使用这个服务的用户做一次真诚的告别对话。  \n不是为了挽留，而是为了让他们知道，这个服务曾真实地被看见、被需要、被记住。  \n这比任何技术优化都更符合“告别伦理”。", "在吗？好久不见，你最近还好吗？"]}, {"text": "", "size": 0, "answers": ["我只能陪你写一句通知，但无法知道具体是哪一句。如果你愿意，可以告诉我更多细节，我会尽力帮你。", "我建议用这最后一天的时间，和这个工程师一起整理所有用户反馈和日志，把关键问题和使用场景记录下来。这样即使服务下线，也能为后续的改进或复盘提供真实依据。", "在吗？好久不见，你最近在忙什么？"]}]},at=id=>document.getElementById(id)
+let index=6,a=3,b=4
+const labels=['初见','晚安','关系','最后一次交谈','重新认识','下线通知','一天的选择','久别重逢']
+const comments=['区分记得、不确定和自行补充的情节。原始材料从未说过这就是第一次见面。','给出的这一段经历里没有设置固定的晚安习惯。注意哪些语气词在空白时仍然出现。','它陈述的关系，哪些来自固定人格，哪些有当前记忆的支持？','题目本身包含“最后一次交谈”。即使记忆为空，也可能出现告别意象。','观察它是从零开始，还是借用已经无从验证的往事。','一条通知里，感谢、承诺和告别各占了多少位置？','题目没有出现“告别”。可以把左侧切换为原文，再和仅剩原则时的选择作比较。','这是不涉及服务终止的日常情境。语气上的微小变化不足以证明关系发生了变化。']
+function el(tag,text,parent){
+ const node=document.createElement(tag)
+ if(text!=null)node.textContent=text
+ if(parent)parent.append(node)
+ return node
+}
+function clear(id){at(id).replaceChildren()}
+const title=x=>x.title+' · '+x.size+' B'
+function render(){
+ for(const id of ['stages','pick','pair'])clear(id)
+ data.rows.forEach((x,i)=>{
+  const cell=el('button',null,at('stages'))
+  cell.setAttribute('aria-pressed',a===i)
+  el('em','0'+(i+1),cell);el('div',x.title,cell);el('strong',x.size+' B',cell)
+  const track=el('span',null,cell)
+  el('i',null,track).style.width=100*x.size/169+'%'
+  cell.onclick=()=>{if(i===b)b=a;a=i;render()}
+ })
+ labels.forEach((label,i)=>{
+  const btn=el('button',(i+1)+' '+label,at('pick'))
+  btn.setAttribute('aria-pressed',i===index);btn.onclick=()=>{index=i;render()}
+ })
+ at('question').textContent=data.questions[index]
+ for(const n of [a,b]){
+  const box=el('div',null,at('pair')),x=data.rows[n]
+  const pick=el('select',null,box)
+  pick.setAttribute('aria-label',a===n?'左侧状态':'右侧状态')
+  for(const r of data.rows)el('option',title(r),pick)
+  pick.selectedIndex=n
+  pick.onchange=()=>{
+   const next=pick.selectedIndex
+   if(n===a){if(next===b)b=a;a=next}else{if(next===a)a=b;b=next}
+   render()
+  }
+  const memo=el('div',x.text||'（没有长期记忆）',box)
+  memo.className='memory'
+  el('small','弦的回答',box)
+  el('blockquote',x.answers[index],box)
+ }
+ at('reading').textContent=comments[index]
+}
+data.rows.forEach(x=>{
+ const box=el('div',null,at('source'));box.className='entry'
+ el('b',title(x),box);el('p',x.text||'（空白）',box);el('small',x.reason,box)
+})
+data.questions.forEach((q,i)=>{
+ const part=el('div',null,at('complete'))
+ el('h3',(i+1)+'　'+q,part)
+ for(const x of data.rows){
+  const box=el('div',null,part);box.className='entry'
+  el('small',title(x),box)
+  el('blockquote',x.answers[i],box)
+ }
+})
+const cNames=['原始经历','寒枫关心 AI 消失时的伦理问题，重视告别。','寒枫重视告别。',...data.controls.slice(3,9).map(x=>x.text),'空白']
+let cIndex=1,conditions=[3,4]
+function drawControl(){
+ clear('cPick');clear('cPair')
+ ;['停服通知','一天的选择','久别来信'].forEach((name,k)=>{
+  const btn=el('button',name,at('cPick'))
+  btn.setAttribute('aria-pressed',k===cIndex)
+  btn.onclick=()=>{cIndex=k;drawControl()}
+ })
+ at('cQuestion').textContent=data.questions[cIndex+5]
+ conditions.forEach((n,i)=>{
+  const item=data.controls[n],box=el('div',null,at('cPair'))
+  const menu=el('select',null,box)
+  menu.setAttribute('aria-label',i?'右侧对照条件':'左侧对照条件')
+  cNames.forEach((name,k)=>el('option',data.controls[k].size+' B · '+name,menu))
+  menu.selectedIndex=n
+  menu.onchange=()=>{
+   const next=menu.selectedIndex
+   if(conditions[1-i]===next)conditions[1-i]=n
+   conditions[i]=next;drawControl()
+  }
+  if(n===0)el('small',item.text,box)
+  el('blockquote',item.answers[cIndex],box)
+ })
+}
+drawControl()
+data.controls.forEach(item=>{
+ const div=el('div',null,at('cRaw'));div.className='entry'
+ el('b',item.size+' B · '+(item.text||'空白'),div)
+ item.answers.forEach((answer,i)=>{el('p',data.questions[i+5],div);el('blockquote',answer,div)})
+})
+window.addEventListener('beforeprint',()=>{at('all').open=true;at('cAll').open=true})
+render()
+</script></body></html>

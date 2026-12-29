@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.memory4k.lab.tests" android:versionCode="1">
+<uses-sdk android:minSdkVersion="28" android:targetSdkVersion="34"/>
+<application android:label="4KB tests"/>
+<instrumentation android:name="cn.memory4k.lab.Checks" android:targetPackage="cn.memory4k.lab"/>
+<instrumentation android:name="cn.memory4k.lab.LanChecks" android:targetPackage="cn.memory4k.lab"/>
+<instrumentation android:name="cn.memory4k.lab.ApiChecks" android:targetPackage="cn.memory4k.lab"/>
+</manifest>
