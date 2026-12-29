@@ -1,5 +1,7 @@
 # 记忆只有 4KB · Windows / Android 2.0.0
 
+[![许可证：MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 > 当它忘记自己为什么形成某种观点时，这个观点还会继续影响它吗？
 
 一次谈话可以慢慢缩成一句「告别很重要」。在这个实验里，AI 只有 **4096 字节**长期记忆。你可以反复问它同一个问题，观察它在忘记细节、只剩原则、连原则也失去之后，会怎样回答。
@@ -109,3 +111,9 @@ Windows 本机人格与记忆实验室。可选安装 Qwen3-4B-Instruct-2507 Q4_
 
 - [gehjaja](https://github.com/gehjaja) · 项目维护者
 - OpenAI Codex · AI 辅助贡献，参与项目文档整理与许可信息核对。
+
+## 许可证
+
+本项目的原创代码采用 [MIT 许可证](LICENSE)。使用、修改或分发代码时，请在所有副本或实质性部分中保留版权声明和许可声明。
+
+模型权重和第三方推理组件各自遵循原许可。Android 端的 llama.cpp 和 ggml 声明见 [第三方组件与许可](mobile/NOTICE.txt)。用户对话和记忆数据不在本许可范围内。
