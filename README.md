@@ -104,3 +104,8 @@ Windows 本机人格与记忆实验室。可选安装 Qwen3-4B-Instruct-2507 Q4_
 - node test_ui.cjs 使用 Node、Playwright 和本机 Chrome，启动临时服务和新浏览器上下文，生成测试截图。需要 Node 能解析 playwright 包。开发测试依赖不影响正常使用。
 - node test_revision.cjs 在单独的临时档案中复测决策搜索、按历史状态创建分支、双分支探针、导出和驳回。
 
+
+## 贡献者
+
+- [gehjaja](https://github.com/gehjaja) · 项目维护者
+- OpenAI Codex · AI 辅助贡献，参与项目文档整理与许可信息核对。
